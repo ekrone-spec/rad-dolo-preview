@@ -18,7 +18,19 @@ const FALLBACK = "/shop-fallback.svg";
 const BARE_TYPES = { jpeg: "image/jpeg", jpg: "image/jpeg", png: "image/png",
                      gif: "image/gif", webp: "image/webp", avif: "image/avif" };
 
+// ShopMy's API returns private S3 URLs (403); the same objects are public on
+// its CDN under /uploads and /pins (verified Dec 2026).
+const S3_TO_CDN = [
+  ["https://production-shopmyshelf-uploads.s3.us-east-2.amazonaws.com/", "https://static.shopmy.us/uploads/"],
+  ["https://production-shopmyshelf-pins.s3.us-east-2.amazonaws.com/", "https://static.shopmy.us/pins/"],
+];
+function toCdn(url) {
+  for (const [from, to] of S3_TO_CDN) if (url.startsWith(from)) return to + url.slice(from.length);
+  return url;
+}
+
 async function streamImage(url, trace) {
+  url = toCdn(url);
   try {
     const res = await fetch(url, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
     const raw = (res.headers.get("content-type") || "").toLowerCase().split(";")[0].trim();
