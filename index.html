@@ -365,6 +365,10 @@
   .split-shop .shop-head{margin-bottom:1.4rem}
   .split-shop .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
   .split-shop .shop-grid a:nth-child(3){grid-column:1 / -1}
+  /* fixed frames so any ShopMy cover fits the original layout: two tall cards, one wide */
+  .split-shop .shop-card .pic{aspect-ratio:9/16}
+  .split-shop .shop-grid a:nth-child(3) .pic{aspect-ratio:6/5}
+  .split-shop .shop-card .pic img{height:100%;object-fit:cover}
   @media (max-width:600px){.split-shop .shop-grid{grid-template-columns:1fr} .split-shop .shop-grid a:nth-child(3){grid-column:auto}}
 
   /* ————— featured-in marquee ————— */
