@@ -62,6 +62,7 @@ Run each and report the result:
 - Description is 110 to 170 characters; title is 60 or fewer.
 - `grep -c 'target="_blank"' dist/journal/<slug>/index.html` is at least 1 and the shop URL has no `fbclid`.
 - The image file exists at repo root and is under 600 KB.
+- SEO/AEO: `dist/journal/<slug>/index.html` has a BlogPosting block with `"datePublished": "<today>"`, a canonical of `https://www.raddolo.com/journal/<slug>/`, an og:image, exactly one h1, and the URL appears in `dist/sitemap.xml` and `dist/feed.xml`. (The audit enforces structured data and datePublished on every page.)
 - After deploy: `curl -s -o /dev/null -w "%{http_code}" https://www.raddolo.com/journal/<slug>/` returns 200.
 - If a shop card changed: the shop-image function returns 200 with an image content type for its URL.
 

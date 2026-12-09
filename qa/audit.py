@@ -91,6 +91,10 @@ for pg in pages:
     if re.search(r"[—–]", visible):
         dashes.append(rel + " (visible copy)")
 
+noschema = [os.path.relpath(pg, DIST) for pg in pages if not pg.endswith("404.html") and "application/ld+json" not in open(pg, encoding="utf-8").read()]
+check("every page has structured data", not noschema, ", ".join(noschema))
+nodate = [os.path.relpath(pg, DIST) for pg in glob.glob(DIST + "/journal/*/index.html") if '"datePublished"' not in open(pg, encoding="utf-8").read()]
+check("every post has datePublished", not nodate, ", ".join(nodate))
 check("structure, links, images, ids, h1, schema", not structural, "; ".join(structural[:4]))
 check("titles 60 chars or fewer", not long_t, ", ".join(long_t))
 check("meta descriptions 110 to 170", not long_d, ", ".join(long_d))

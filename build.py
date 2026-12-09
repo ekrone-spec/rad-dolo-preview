@@ -237,6 +237,19 @@ if "<!-- BUILD:REEL -->" in doc: doc = replace_region(doc, "REEL", '<div class="
 doc = js_region(doc, "QUOTES", ",\n".join("    '%s'" % q.replace("'", "\\'") for q in quotes))
 open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(doc)
 
+def lastmod(path, fallback=None):
+    """Last commit date of a source file (YYYY-MM-DD); falls back to the given
+    date or today when git history is unavailable (shallow CI clones)."""
+    try:
+        import subprocess
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
+                             capture_output=True, text=True, cwd=ROOT).stdout.strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    return fallback or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
 # ---------- article pages ----------
 tpl = open(os.path.join(ROOT, "templates", "article.html"), encoding="utf-8").read()
 for i, p in enumerate(posts):
@@ -253,6 +266,7 @@ for i, p in enumerate(posts):
         # whole photo at its own proportions instead of the 3:2 crop
         page = page.replace("<span class=\"feature\"><i style=\"background-image:url('../../{{IMAGE_BASENAME}}')\"></i></span>",
                             "<img class=\"feature-full\" src=\"../../{{IMAGE_BASENAME}}\" alt=\"{{TITLE}}\">")
+    page = page.replace("{{DATE}}", p["date"]).replace("{{MODIFIED}}", lastmod(os.path.join("content", "journal", p["slug"] + ".md"), p["date"]))
     page = (page.replace("{{TITLE_JSON}}", p["title"].replace('"', '\\"'))
                .replace("{{TITLE_URL}}", urlenc(p["title"]))
                .replace("{{TITLE}}", html.escape(p["title"]))
@@ -315,19 +329,6 @@ open(os.path.join(DIST, "feed.xml"), "w", encoding="utf-8").write(
 """ % (SITE, SITE, items))
 
 # ---------- sitemap.xml ----------
-def lastmod(path, fallback=None):
-    """Last commit date of a source file (YYYY-MM-DD); falls back to the given
-    date or today when git history is unavailable (shallow CI clones)."""
-    try:
-        import subprocess
-        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
-                             capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        if out:
-            return out
-    except Exception:
-        pass
-    return fallback or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
 def url_entry(loc, mod, freq, prio):
     return ("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n"
             "    <priority>%s</priority>\n  </url>" % (loc, mod, freq, prio))
