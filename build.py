@@ -66,6 +66,7 @@ def load_posts():
             "minutes": str(meta.get("minutes", "2")),
             "description": meta.get("description", ""),
             "image": (meta.get("image", "") or "").lstrip("/"),
+            "feature": (meta.get("feature", "") or "").strip().lower(),
             "body_md": body.strip(),
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
@@ -248,6 +249,10 @@ for i, p in enumerate(posts):
         # photo not added yet: gray feature block, real hero as the share image
         page = page.replace("<i style=\"background-image:url('../../{{IMAGE_BASENAME}}')\"></i>", "<i></i>")
         page = page.replace("{{IMAGE_BASENAME}}", "hero.jpg")
+    if p.get("feature") == "full" and post_img_ok(p):
+        # whole photo at its own proportions instead of the 3:2 crop
+        page = page.replace("<span class=\"feature\"><i style=\"background-image:url('../../{{IMAGE_BASENAME}}')\"></i></span>",
+                            "<img class=\"feature-full\" src=\"../../{{IMAGE_BASENAME}}\" alt=\"{{TITLE}}\">")
     page = (page.replace("{{TITLE_JSON}}", p["title"].replace('"', '\\"'))
                .replace("{{TITLE_URL}}", urlenc(p["title"]))
                .replace("{{TITLE}}", html.escape(p["title"]))

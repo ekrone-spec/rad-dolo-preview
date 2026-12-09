@@ -102,3 +102,5 @@ footer .credit a{text-decoration:underline;text-underline-offset:3px}
 .post-cta .cta-alt{display:block;margin-top:1rem;font-family:var(--label);font-size:.7rem;letter-spacing:.12em;
   text-transform:uppercase;color:var(--muted);text-decoration:none}
 .post-cta .cta-alt:hover{color:var(--ink)}
+
+.feature-full{display:block;width:100%;height:auto;margin:clamp(1.8rem,4vw,3rem) 0}

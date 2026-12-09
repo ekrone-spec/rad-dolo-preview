@@ -5,11 +5,16 @@ category: "Shopping"
 minutes: 3
 description: "Thoughtful finds, vintage treasures and little luxuries: holiday gift ideas for the vintage lover, the host, the homebody and the person who has everything."
 image: "/blog-gift-guide.jpg"
+feature: full
 ---
 
 There's something special about finding a gift that feels like it was chosen just for someone. This holiday season, I'm leaning toward pieces that feel a little more personal, a little unexpected, and ideally, something the recipient wouldn't necessarily think to buy for themselves.
 
 I love a mix of vintage treasures, personalized details, and everyday luxuries that make even the simplest moments feel a little more special. Whether you're shopping for someone who loves getting dressed up, appreciates a good vintage find, or enjoys hosting friends and family, I've rounded up a few things that caught my eye.
+
+## Give a styling gift card
+
+Not sure what they would pick? Give them styling with me instead. Gift cards come in any amount you like and go toward any of my services, in person in the Twin Cities or virtual anywhere. Send it through Venmo to <a href="https://venmo.com/u/Radmila-Dolokhanova" target="_blank" rel="noopener noreferrer">@Radmila-Dolokhanova</a>, and in the note include the name of the person it's for and their email address. Without both I can't deliver the card. I'll email them a gift note and book their free first call from there.
 
 ## For the vintage lover
 

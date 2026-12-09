@@ -32,6 +32,7 @@ collections:
       - { name: minutes, label: "Minutes to read", widget: number, default: 2, value_type: int, min: 1, max: 15 }
       - { name: description, label: "One line teaser", widget: text, hint: "Shows on the homepage card, in search results and in the email." }
       - { name: image, label: "Feature photo", widget: image, required: false, hint: "Landscape works best (3:2)." }
+      - { name: feature, label: "Show the whole photo", widget: select, options: ["", "full"], required: false, hint: "Choose full for collages or tall images so nothing is cropped." }
       - { name: body, label: "The note", widget: markdown, hint: "The first paragraph becomes the large opening line." }
 
   - name: services
