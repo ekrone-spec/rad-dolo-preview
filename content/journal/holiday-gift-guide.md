@@ -14,7 +14,7 @@ I love a mix of vintage treasures, personalized details, and everyday luxuries t
 
 ## Give a styling gift card
 
-Not sure what they would pick? Give them styling with me instead. Gift cards come in any amount you like and go toward any of my services, in person in the Twin Cities or virtual anywhere. Send it through Venmo to <a href="https://venmo.com/u/Radmila-Dolokhanova" target="_blank" rel="noopener noreferrer">@Radmila-Dolokhanova</a>, and in the note include the name of the person it's for and their email address. Without both I can't deliver the card. I'll email them a gift note and book their free first call from there.
+Not sure what they would pick? Give them styling with me instead. Gift cards come in any amount you like and go toward any of my services, in person in the Twin Cities or virtual anywhere. Send it through Venmo to <a href="https://venmo.com/u/Radmila-Dolokhanova" target="_blank" rel="noopener noreferrer">@Radmila-Dolokhanova</a>, and in the note include the name of the person it's for and their email address. Without both I can't deliver the card. I'll email them a gift note and book their free first call from there. See <a href="../../gift-cards/">how gift cards work</a>.
 
 ## For the vintage lover
 

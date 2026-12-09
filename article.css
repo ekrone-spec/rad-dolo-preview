@@ -104,3 +104,5 @@ footer .credit a{text-decoration:underline;text-underline-offset:3px}
 .post-cta .cta-alt:hover{color:var(--ink)}
 
 .feature-full{display:block;width:100%;height:auto;margin:clamp(1.8rem,4vw,3rem) 0}
+.prose ol{margin:0 0 1.35rem 1.4rem}
+.prose ol li{margin-bottom:.5rem}

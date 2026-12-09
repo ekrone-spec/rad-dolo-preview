@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Cards | Rad Dolo</title>
+<meta name="description" content="Give a styling gift card from Rad Dolo. Any amount, sent on Venmo, good toward any service in person in the Twin Cities or virtual anywhere.">
+<link rel="canonical" href="https://www.raddolo.com/gift-cards/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gift Cards | Rad Dolo">
+<meta property="og:description" content="Give a styling gift card from Rad Dolo, any amount, sent on Venmo.">
+<meta property="og:url" content="https://www.raddolo.com/gift-cards/">
+<meta property="og:image" content="https://www.raddolo.com/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gift Cards | Rad Dolo">
+<meta name="twitter:description" content="Give a styling gift card from Rad Dolo, any amount, sent on Venmo.">
+<meta name="twitter:image" content="https://www.raddolo.com/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Proza+Libre:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../article.css">
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="../">RAD DOLO<span>Personal Stylist</span></a>
+  <nav>
+    <a class="hide" href="../#services">Services</a>
+    <a class="hide" href="../#journal">Journal</a>
+    <a class="hide" href="../#faq">FAQ</a>
+    <a class="hide" href="../gift-cards/">Gift cards</a>
+    <a href="https://shopmy.us/shop/raddydolo" target="_blank" rel="noopener noreferrer">Shop my picks</a>
+    <a class="book" href="#">Book a free call</a>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <div class="wrap post-head">
+      <a class="back" href="../"><i class="ar back" aria-hidden="true"></i>Home</a>
+      <h1>Gift cards</h1>
+      <p class="svc-lead">Give someone the gift of being styled, in any amount you like.</p>
+    </div>
+
+    <div class="wrap prose">
+      <ol>
+        <li><strong>Choose an amount</strong> and send it on Venmo to @Radmila-Dolokhanova.</li>
+        <li><strong>Put their name and email address in the note.</strong> Without both, I cannot deliver the card.</li>
+        <li><strong>I reach out to them.</strong> I email a gift note and book their free first call from there.</li>
+      </ol>
+
+      <h2>What it covers</h2>
+
+      <p>The amount goes toward any of my services, in person in the Twin Cities or virtual anywhere.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="post-cta">
+        <a class="cta-btn" href="https://venmo.com/u/Radmila-Dolokhanova" target="_blank" rel="noopener noreferrer">Send a gift card on Venmo<i class="ar" aria-hidden="true"></i></a>
+        <p><a href="../#ask">or send me a note</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <p class="credit">&copy; <span id="year"></span> Rad Dolo. Site by <a href="https://tcstudio.io" target="_blank" rel="noopener noreferrer">Tree Crown Studio</a>.</p>
+  <div class="social">
+    <a href="https://shopmy.us/shop/raddydolo" target="_blank" rel="noopener noreferrer">Shop my picks</a>
+    <a href="https://www.instagram.com/raddydolo" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@raddydolo" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var BOOK = atob('aHR0cHM6Ly9jYWxlbmRhci5hcHAuZ29vZ2xlLzRTYXlQZno3ZWE5NktYeUw5');
+  var EM = atob('ZG9sby5yYWRtaWxhQGdtYWlsLmNvbQ==');
+  Array.prototype.forEach.call(document.querySelectorAll('.book'), function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      if (window.goatcounter && goatcounter.count){
+        goatcounter.count({path: 'book-call', title: 'Book a free call', event: true});
+      }
+      var a = document.createElement('a');
+      a.href = BOOK; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.email-open'), function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      location.href = 'mailto:' + EM + '?subject=' + encodeURIComponent(el.getAttribute('data-subject') || 'Hello Rad');
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://raddolo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

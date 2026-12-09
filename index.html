@@ -224,6 +224,7 @@
   }
   .facts a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;transition:opacity .2s}
   .facts a:hover{opacity:.55}
+  .facts .gift-link{color:#A5001A;text-decoration-color:#A5001A}
 
   /* rotating testimonials — small, right side on desktop; fade past the hero */
   .testimonials{position:absolute;top:5.4rem;right:clamp(1.5rem,4vw,3rem);z-index:2;width:auto;max-width:min(92vw,520px);text-align:right;pointer-events:none;transition:opacity .5s ease}
@@ -239,6 +240,8 @@
     .ask{padding-left:1.1rem}
     .ask button{min-width:44px;height:44px;padding:0 .4rem}
     .facts{font-size:clamp(.44rem,2.2vw,.54rem);letter-spacing:.03em;white-space:nowrap}
+    .facts .gift-sep{display:none}
+    .facts .gift-link{display:block;margin-top:.55em}
   }
   .shop-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;max-width:1050px;margin:0 auto 1.8rem;flex-wrap:wrap}
   .shop-head p{font-family:var(--label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -405,6 +408,7 @@
     <a class="txt" href="#process">Process</a>
     <a class="txt" href="#services">Services</a>
     <a class="txt" href="#faq">FAQ</a>
+    <a class="txt" href="gift-cards/">Gift cards</a>
     <a class="ltk txt" href="https://shopmy.us/shop/raddydolo" target="_blank" rel="noopener noreferrer">Shop my picks<i class="ar" aria-hidden="true"></i></a>
     <a class="cta book-open" href="#">Book a free call</a>
     <span class="icons">
@@ -437,7 +441,7 @@
       <span class="ask-reply" id="askReply" aria-live="polite"></span>
     </form>
     <p class="ask-hint" id="askHint" aria-live="polite"></p>
-    <p class="facts">In Person In Minneapolis &nbsp;·&nbsp; Virtual Anywhere &nbsp;·&nbsp; <a class="book-open" href="#">First Call Is Free</a></p>
+    <p class="facts">In Person In Minneapolis &nbsp;·&nbsp; Virtual Anywhere &nbsp;·&nbsp; <a class="book-open" href="#">First Call Is Free</a> <span class="gift-sep">&nbsp;·&nbsp; </span><a class="gift-link" href="gift-cards/">Give A Gift Card</a></p>
   </div>
 </section>
 
